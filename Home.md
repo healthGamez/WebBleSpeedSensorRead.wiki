@@ -17,7 +17,7 @@ The setup planned is pairing to BLE sensor and reading sensor data through java-
 
 ### Web page, html java-script 
 First step is to create a simple html page with 3 buttons; connect, start and stop 
-```
+```js
 <!DOCTYPE html>
 <html>
 <head>
