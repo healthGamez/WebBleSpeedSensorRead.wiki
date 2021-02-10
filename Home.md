@@ -1,4 +1,4 @@
-# Background 
+## Background 
 In [previous project](https://github.com/healthGamez/firstBikeGame/wiki/stationary-bike-game) a stationary bike exercise game was made. In that project, to read the speed of bike, and Seeduino microprocessor/IO card was used that was soldered to existing magnetic reed-switch of the original bike speed-meter. 
 
 That approach to reading the speed has some disadvantages:
@@ -7,7 +7,10 @@ That approach to reading the speed has some disadvantages:
 
 Thus my next aim is to replace the use of the Seeduino card with an off-the-shelf Bluetooth speed-sensor. 
 
-#Hardware 
-The hardware chosen for this project is a [Magne S3+ Speed/Cadence Dual Mode Sensor](https://magenefitness.com/product_s3.html). However as it is based on the BLE (Bluetooth Low Energy) [GATT (Generic Attribute Profile)](https://www.bluetooth.com/bluetooth-resources/intro-to-bluetooth-gap-gatt/) standard, any  BLE GATT Bicycle Speed/Cadence Sensor may be used in same way. 
+## Hardware 
+The hardware chosen for this project is a [Magene S3+ Speed/Cadence Dual Mode Sensor](https://magenefitness.com/product_s3.html). However as it is based on the BLE (Bluetooth Low Energy) [GATT (Generic Attribute Profile)](https://www.bluetooth.com/bluetooth-resources/intro-to-bluetooth-gap-gatt/) standard, any  BLE GATT Bicycle Speed/Cadence Sensor may be used in same way. 
 
-#So
+## Software 
+The first thought was to use Windows Bluetooth API to connect the sensor to unity game, however during research I found that is might be both easier and preferable to use the [Web-Bluetooth API](https://web.dev/bluetooth/)  that will allow for making a web-based (webGl) game. 
+
+The setup planned is pairing to BLE sensor and reading sensor data through java-script and the [Web-Bluetooth API](https://web.dev/bluetooth/) and to send the data through Unity API message to the unity-program.
