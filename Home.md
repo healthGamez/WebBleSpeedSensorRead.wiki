@@ -14,3 +14,19 @@ The hardware chosen for this project is a [Magene S3+ Speed/Cadence Dual Mode Se
 The first thought was to use Windows Bluetooth API to connect the sensor to unity game, however during research I found that is might be both easier and preferable to use the [Web-Bluetooth API](https://web.dev/bluetooth/)  that will allow for making a web-based (webGl) game. 
 
 The setup planned is pairing to BLE sensor and reading sensor data through java-script and the [Web-Bluetooth API](https://web.dev/bluetooth/) and to send the data through Unity API message to the unity-program.
+
+### Web page, html java-script 
+First step is to create a simple html page with 3 buttons; connect, start and stop 
+`<!DOCTYPE html>
+<html>
+<head>
+    <title>Page Title</title>
+</head>
+<body>
+    <h1>Web BLE Speed-Sensor Read</h1>
+    <button id="Connect">Connect with BLE device</button>
+    <button id="Start" disabled>Start</button>
+    <button id="Stop" disabled>Stop</button>
+
+</body>
+</html>`
