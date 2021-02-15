@@ -15,7 +15,7 @@ The first thought was to use Windows Bluetooth API to connect the sensor to unit
 
 The setup planned is pairing to BLE sensor and reading sensor data through java-script and the [Web-Bluetooth API](https://web.dev/bluetooth/) and to send the data through Unity API message to the unity-program.
 
-### Web page, html java-script 
+### Web page, html java-script
 First step is to create a simple html page with 3 buttons; connect, start and stop. 
 ```html
 <!DOCTYPE html>
@@ -72,3 +72,46 @@ function connect() {
 ```
 Now if we open the html page in Chrome (which support Bluetooth API) and press connect, we'll get in the console (opened with F12 key), the message 'Web Bluetooth API is available in this browser!', however if we try the same in Internet Explorer we get the message 'Web Bluetooth API is not available in this browser!'
 
+Third step is to find and connect to a Bicycle Speed/Cadence Sensor. The API function used to find and pair to BLE sensor is `navigator.bluetooth.requestDevice([options])`, where option indicate which sensors we are looking for. In this case we want Bicycle Speed/Cadence Sensor. The GATT servive for  Bicycle Speed/Cadence Sensor is 	[Cycling Speed and Cadence Service ](https://www.bluetooth.com/specifications/specs/cycling-speed-and-cadence-service-1-0/), code-name 'cycling_speed_and_cadence'. 
+To structure the code we add a function for detecting sensor called getDeviceInfo().
+Thus the code to find out sensor will be:
+
+```js
+var bleService = 'cycling_speed_and_cadence'//GATT service requied in sensor 
+var bluetoothDeviceDetected
+
+document.querySelector('#Connect').addEventListener('click', function () {
+    if (isWebBluetoothEnabled()) { connect() }
+})
+
+//function to check if browser support web-BLT API
+function isWebBluetoothEnabled() {
+    if (!navigator.bluetooth) {
+        console.log('Web Bluetooth API is not available in this browser!')
+        return false
+    }
+    return true
+}
+
+//Function to find and connect to BLE sensor supporting specified GATT service
+function getDeviceInfo() {
+    let options = {
+        filters: [{ services: [bleService] }]
+    }
+
+    console.log('Requesting cycling speed and cadence Bluetooth Device...')
+    return navigator.bluetooth.requestDevice(options).then(device => {
+        bluetoothDeviceDetected = device
+        console.log('device detected: ' + bluetoothDeviceDetected.name)
+    }).catch(error => {
+        console.log('Argh! ' + error)
+    })
+}
+
+//Run when pressing connect button
+function connect() {
+    console.log('Web Bluetooth API is available in this browser!')
+    getDeviceInfo()
+    
+ }
+```
