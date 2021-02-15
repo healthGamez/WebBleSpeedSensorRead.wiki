@@ -50,14 +50,25 @@ After this we add a external java-script to the web-page:
 </html>
 ```
 
-Next step is to create a java-script function the check if the browser support the web-Bluetooth API, the code of that function is: 
-```js
-  function isWebBluetoothEnabled() {
-        if (!navigator.bluetooth) {
-            console.log('Web Bluetooth API is not available in this browser!')
-            return false
-        }
+Next step is to create a java-script function the check if the browser support the web-Bluetooth API. And event-listener is added that will call the function when the connect-button is pressed. 
 
-        return true
+```js
+document.querySelector('#Connect').addEventListener('click', function () {
+    if (isWebBluetoothEnabled()) { connect() }
+})
+
+
+function isWebBluetoothEnabled() {
+    if (!navigator.bluetooth) {
+        console.log('Web Bluetooth API is not available in this browser!')
+        return false
     }
+    return true
+}
+
+function connect() {
+    console.log('Web Bluetooth API is available in this browser!')
+ }
 ```
+Now if we open the html page in Chrome (which support Bluetooth API) and press connect, we'll get in the console (opened with F12 key), the message 'Web Bluetooth API is available in this browser!', however if we try the same in Internet Explorer we get the message 'Web Bluetooth API is not available in this browser!'
+
