@@ -32,3 +32,14 @@ First step is to create a simple html page with 3 buttons; connect, start and st
 </body>
 </html>
 ```
+Next step is to create and function the check if the browser support the web-Bluetooth API, the code of that function is: 
+```html
+  function isWebBluetoothEnabled() {
+        if (!navigator.bluetooth) {
+            console.log('Web Bluetooth API is not available in this browser!')
+            return false
+        }
+
+        return true
+    }
+```
