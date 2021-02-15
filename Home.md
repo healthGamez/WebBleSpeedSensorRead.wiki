@@ -32,7 +32,7 @@ First step is to create a simple html page with 3 buttons; connect, start and st
 </body>
 </html>
 ```
-Next step is to create and function the check if the browser support the web-Bluetooth API, the code of that function is: 
+Next step is to create a java-script function the check if the browser support the web-Bluetooth API, the code of that function is: 
 ```js
   function isWebBluetoothEnabled() {
         if (!navigator.bluetooth) {
