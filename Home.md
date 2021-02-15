@@ -44,7 +44,7 @@ After this we add a external java-script to the web-page:
     <button id="Connect">Connect with BLE device</button>
     <button id="Start" disabled>Start</button>
     <button id="Stop" disabled>Stop</button>
-   ** <script src="BleConnection.js"></script>**
+    <script src="BleConnection.js"></script>
 
 </body>
 </html>
