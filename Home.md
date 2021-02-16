@@ -120,4 +120,11 @@ function connect() {
 With above, pressing connect-open open up a popup window with a list of all sensors available the support the GATT Cycling Speed and Cadence Service. Selecting a sensor in the list and clicking pair will connect the sensor and sensor name will be logged in console. 
 
 ### Reading value from sensor 
-Having connected to sensor it's time to read data from the sensor. 
+Having connected to sensor it's time to read data from the sensor. Data-points in GATT are called _Characteristics _. Each characteristics has one or more _properties_ which defines how to interact with the data. 
+* Property _read_ means we can read data from point. (client pull) 
+* Property _write_ means we can write to point. 
+* Property _notify_ means we can subscribe to data-point and get notified by sensor whenever value changes (server push). 
+* Property _indicate_ means us similar to notify but requires confirmation from client (computer/phone etc.) that data server (sensor) sent has been received.  
+
+The characteristics available in Cycling Speed and Cadence Service is given in bellow table from specification document.
+![service characteristics table](https://user-images.githubusercontent.com/2247737/108084433-d95df080-707c-11eb-89d4-723f63307caa.jpeg)
