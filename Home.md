@@ -128,3 +128,6 @@ Having connected to sensor it's time to read data from the sensor. Data-points i
 
 The characteristics available in Cycling Speed and Cadence Service is given in bellow table from specification document.
 ![service characteristics table](https://user-images.githubusercontent.com/2247737/108084433-d95df080-707c-11eb-89d4-723f63307caa.jpeg)
+
+The data we want is the _CSC Measurement_ which contains the rotation speed, which is what interests us. As can be seen, this characteristic do not support property _notify_ (but not _read_), thus we need to subscribe to it (, if we try to read it (pull) we'll get an error).
+
