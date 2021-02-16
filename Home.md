@@ -1,4 +1,4 @@
-## Background 
+# Background 
 In [previous project](https://github.com/healthGamez/firstBikeGame/wiki/stationary-bike-game) a stationary bike exercise game was made. In that project, to read the speed of bike, and Seeduino microprocessor/IO card was used that was soldered to existing magnetic reed-switch of the original bike speed-meter. 
 
 That approach to reading the speed has some disadvantages:
@@ -7,15 +7,16 @@ That approach to reading the speed has some disadvantages:
 
 Thus my next aim, with Hashem's help, is to replace the use of the Seeduino card with an off-the-shelf Bluetooth speed-sensor. 
 
-## Hardware 
+# Hardware 
 The hardware chosen for this project is a [Magene S3+ Speed/Cadence Dual Mode Sensor](https://magenefitness.com/product_s3.html). However as it is based on the BLE (Bluetooth Low Energy) [GATT (Generic Attribute Profile)](https://www.bluetooth.com/bluetooth-resources/intro-to-bluetooth-gap-gatt/) standard, any  BLE GATT Bicycle Speed/Cadence Sensor may be used in same way. 
 
-## Software 
+# Software 
 The first thought was to use Windows Bluetooth API to connect the sensor to unity game, however during research I found that is might be both easier and preferable to use the [Web-Bluetooth API](https://web.dev/bluetooth/)  that will allow for making a web-based (webGl) game. 
 
 The setup planned is pairing to BLE sensor and reading sensor data through java-script and the [Web-Bluetooth API](https://web.dev/bluetooth/) and to send the data through Unity API message to the unity-program.
 
-### Web page, html java-script
+## Web page, html java-script
+### html
 First step is to create a simple html page with 3 buttons; connect, start and stop. 
 ```html
 <!DOCTYPE html>
@@ -49,7 +50,7 @@ After this we add a external java-script to the web-page:
 </body>
 </html>
 ```
-
+### Java-script, checking if browser support Bluetooth API 
 Next step is to create a java-script function the check if the browser support the web-Bluetooth API. And event-listener is added that will call the function when the connect-button is pressed. 
 
 ```js
@@ -72,6 +73,7 @@ function connect() {
 ```
 Now if we open the html page in Chrome (which support Bluetooth API) and press connect, we'll get in the console (opened with F12 key), the message 'Web Bluetooth API is available in this browser!', however if we try the same in Internet Explorer we get the message 'Web Bluetooth API is not available in this browser!'
 
+### Finding and connecting to sensor
 Third step is to find and connect to a Bicycle Speed/Cadence Sensor. The API function used to find and pair to BLE sensor is `navigator.bluetooth.requestDevice([options])`, where option indicate which sensors we are looking for. In this case we want Bicycle Speed/Cadence Sensor. The GATT servive for  Bicycle Speed/Cadence Sensor is 	[Cycling Speed and Cadence Service ](https://www.bluetooth.com/specifications/specs/cycling-speed-and-cadence-service-1-0/), code-name 'cycling_speed_and_cadence'. 
 To structure the code we add a function for detecting sensor called getDeviceInfo().
 Thus the code to find out sensor will be:
@@ -115,3 +117,7 @@ function connect() {
     
  }
 ```
+With above, pressing connect-open open up a popup window with a list of all sensors available the support the GATT Cycling Speed and Cadence Service. Selecting a sensor in the list and clicking pair will connect the sensor and sensor name will be logged in console. 
+
+### Reading value from sensor 
+Having connected to sensor it's time to read data from the sensor. 
