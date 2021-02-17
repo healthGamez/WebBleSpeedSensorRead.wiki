@@ -149,10 +149,39 @@ Thus we add variable for destired characteristic and for storing the characteris
 ```.js 
 var bleCharacteristic = 'csc_measurement'
 
-var gattCharacteristic`
+var gattCharacteristic
 ```
+And we modify the connect function 
+```.js 
+function connect() {
+    console.log('Web Bluetooth API is available in this browser!')
+    getDeviceInfo().then(_ => {
+            return bluetoothDeviceDetected.gatt.connect()
+        })
+        .then(server => {
+                gattServer = server
+                console.log('Connected to Gatt-server')           
+        })
+        .then(_ => {
+            console.log('Getting GATT Service...')
+            console.log(gattServer)
+            return gattServer.getPrimaryService(bleService)
+        })
+        .then(service => {
+             console.log('Getting GATT Characteristic...')
+               return service.getCharacteristic(bleCharacteristic)
+        })
+        .then(characteristic => {
+            gattCharacteristic = characteristic
+          
 
-
+        })
+        .catch(error => {
+            console.log('Argh! ' + error)
+        })
+    
+ }
+```
 
 The  _CSC Measurement_  data consists of a flag field followed by fields that give cumulative wheel/crank rotation and time-stamp for last wheel/crank event.
 
