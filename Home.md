@@ -146,9 +146,11 @@ The data we want is the _CSC Measurement_ which contains the rotation speed, whi
 First we need to get the desired characteristic, we do this immediately after connecting to Gatt-server established. 
 
 Thus we add variable for destired characteristic and for storing the characteristic object. 
-`.js var bleCharacteristic = 'csc_measurement'`
-`var gattCharacteristic`
+```.js 
+var bleCharacteristic = 'csc_measurement'
 
+var gattCharacteristic`
+```
 
 
 
