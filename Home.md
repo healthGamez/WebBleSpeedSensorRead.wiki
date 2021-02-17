@@ -144,6 +144,7 @@ The characteristics available in Cycling Speed and Cadence Service is given in b
 The data we want is the _CSC Measurement_ which contains the rotation speed, which is what interests us. As can be seen, this characteristic do not support property _notify_ (but not _read_), thus we need to subscribe to it (, if we try to read it (pull) we'll get an error).
 
 First we need to get the desired characteristic, we do this immediately after connecting to Gatt-server established. 
+Getting the characteristic-object is done it two stages, first step (`gattServer.getPrimaryService(bleService)`) gets the _service_, the second stage (`service.getCharacteristic(bleCharacteristic)`) gets the characteristic. 
 
 Thus we add variable for destired characteristic and for storing the characteristic object. 
 ```.js 
