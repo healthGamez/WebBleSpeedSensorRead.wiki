@@ -114,6 +114,12 @@ function getDeviceInfo() {
 function connect() {
     console.log('Web Bluetooth API is available in this browser!')
     getDeviceInfo()
+        .then(_ => {
+            bluetoothDeviceDetected.gatt.connect()
+            console.log('Connected to Gatt-server')
+        }).catch(error => {
+            console.log('Argh! ' + error)
+        })
     
  }
 ```
