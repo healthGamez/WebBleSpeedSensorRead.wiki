@@ -81,6 +81,7 @@ Thus the code to find out sensor will be:
 ```js
 var bleService = 'cycling_speed_and_cadence'//GATT service requied in sensor 
 var bluetoothDeviceDetected
+var gattServer
 
 document.querySelector('#Connect').addEventListener('click', function () {
     if (isWebBluetoothEnabled()) { connect() }
@@ -113,10 +114,15 @@ function getDeviceInfo() {
 //Run when pressing connect button
 function connect() {
     console.log('Web Bluetooth API is available in this browser!')
-    getDeviceInfo()
-        .then(_ => {
-            bluetoothDeviceDetected.gatt.connect()
-            console.log('Connected to Gatt-server')
+function connect() {
+    console.log('Web Bluetooth API is available in this browser!')
+    getDeviceInfo().then(_ => {
+            return bluetoothDeviceDetected.gatt.connect()
+        })
+        .then(server => {
+                gattServer = server
+                console.log('Connected to Gatt-server')           
+        })
         }).catch(error => {
             console.log('Argh! ' + error)
         })
@@ -137,9 +143,11 @@ The characteristics available in Cycling Speed and Cadence Service is given in b
 
 The data we want is the _CSC Measurement_ which contains the rotation speed, which is what interests us. As can be seen, this characteristic do not support property _notify_ (but not _read_), thus we need to subscribe to it (, if we try to read it (pull) we'll get an error).
 
+First we need to get the desired characteristic, we do this immediately after connecting to Gatt-server established. 
 
-
-
+Thus we add variable for destired characteristic and for storing the characteristic object. 
+`var bleCharacteristic = 'csc_measurement'`
+`var gattCharacteristic`
 
 
 
