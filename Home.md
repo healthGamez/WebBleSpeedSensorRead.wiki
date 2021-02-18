@@ -184,6 +184,36 @@ function connect() {
  }
 ```
 After this we add subscription that is started when _Start_-button is pressed and stopped when _Stop_-button is pressed 
+We add event handler for start and stop butttons. 
+
+```.js 
+    document.querySelector('#start').addEventListener('click', function (event) {
+        if (isWebBluetoothEnabled()) { start() }
+    })
+
+    document.querySelector('#stop').addEventListener('click', function (event) {
+        if (isWebBluetoothEnabled()) { stop() }
+    })
+'''
+When pressing start button we start notification. 
+```.js
+function start() {
+    console.log('Start reading...')
+    gattCharacteristic.startNotifications()
+        .then(gattCharacteristic.addEventListener('characteristicvaluechanged', handleCharacteristicValueChanged)))
+      .catch (error => {
+        console.log('Argh! ' + error)
+    })
+    
+    document.querySelector('#start').disabled = true
+    document.querySelector('#stop').disabled = false
+}
+```
+When pressing stop button we stop notification. 
+```.js
+
+
+
 
 The  _CSC Measurement_  data consists of a flag field followed by fields that give cumulative wheel/crank rotation and time-stamp for last wheel/crank event.
 
