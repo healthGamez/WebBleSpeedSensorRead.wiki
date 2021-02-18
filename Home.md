@@ -194,7 +194,7 @@ We add event handler for start and stop butttons.
     document.querySelector('#stop').addEventListener('click', function (event) {
         if (isWebBluetoothEnabled()) { stop() }
     })
-'''
+```
 When pressing start button we start notification. 
 ```.js
 function start() {
