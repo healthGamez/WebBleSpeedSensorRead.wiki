@@ -247,12 +247,17 @@ Now running this in Chrome, pairing to sensor and pressing will give us continuo
 > 0x02 0xf7 0xb7 0x11 0x49
 
 ```
+### Parsing sensor reading 
+Next step is to parse the data recived.
 
+The  _CSC Measurement_  data consists of a _flag field_ followed by fields that give _cumulative wheel/crank rotation_ and _time-stamp_ for last wheel/crank event.
 
-The  _CSC Measurement_  data consists of a flag field followed by fields that give cumulative wheel/crank rotation and time-stamp for last wheel/crank event.
-
-Bit 0 of flag-field indicates if sensor contains wheel rotation measurement, bit 1 of  flag field indicates if sensor contains crank rotation measurement, this let us know what data the following fields contain, if they contain wheel or crank rotation data, or both. 
+Bit 0 of flag field indicates if sensor contains wheel rotation measurement, bit 1 of  flag field indicates if sensor contains crank rotation measurement, this let us know what data the following fields contain, if they contain wheel or crank rotation data, or both. 
 
 The Cumulative Wheel Revolutions value, which represents the number of times a wheel rotates, is used in combination with the Last Wheel Event Time and the wheel circumference stored on the Client to determine 1) the speed of the bicycle and 2) the distance traveled. In addition, if there is link loss, the Cumulative Wheel Revolutions value can be used to calculate the average speed of the bicycle during the link loss. 
 
 The Cumulative Crank Revolutions value, which represents the number of times a crank rotates, is used in combination with the Last Crank Event Time to determine 1) if the cyclist is coasting and 2) the average cadence. Average cadence is not accurate unless 0 cadence events (i.e. coasting) are subtracted. In addition, if there is link loss, the Cumulative Crank Revolutions value can be used to calculate the average cadence during the link loss.
+
+In above example output, flag field value is '0x02', i.e. '0b0010', meaning bit 0 value is 0 while bit 1 value is 1, thus the sensor is identified as containing only  crank-rotation data. 
+
+Cumulative Crank Revolutions value increase in example from 0x2f0 to 0x2f7, i.e. 7 revolutions. Time stamp value increase from  0x672b to 
