@@ -258,6 +258,8 @@ The Cumulative Wheel Revolutions value, which represents the number of times a w
 
 The Cumulative Crank Revolutions value, which represents the number of times a crank rotates, is used in combination with the Last Crank Event Time to determine 1) if the cyclist is coasting and 2) the average cadence. Average cadence is not accurate unless 0 cadence events (i.e. coasting) are subtracted. In addition, if there is link loss, the Cumulative Crank Revolutions value can be used to calculate the average cadence during the link loss.
 
-In above example output, flag field value is '0x02', i.e. '0b0010', meaning bit 0 value is 0 while bit 1 value is 1, thus the sensor is identified as containing only  crank-rotation data. 
+The ‘event time’ is a free-running-count of 1/1024 second units and it represents the time when the revolution was detected by the wheel/crank rotation sensor. Since several revolution events can occur between transmissions, only the Last Event Time value is transmitted.
 
-Cumulative Crank Revolutions value increase in example from 0x2f0 to 0x2f7, i.e. 7 revolutions. Time stamp value increase from  0x672b to 
+>  In above example output, flag field value is '0x02', i.e. '0b00000010', meaning bit 0 value is 0 while bit 1 value is 1, thus the sensor is identified as containing only  crank-rotation data. 
+
+>  Cumulative Crank Revolutions value increase in example from 0xb700 to 0xb707, i.e. 7 revolutions. Time stamp value increase from  0x2b67 to 0x4911. As the value is 1/1024 seconds, the time passed is  (18,705-11,111)/1024=7 seconds. Thus the average crank speed in example is 1 round per seconds, i.e. 60 rpm. 
