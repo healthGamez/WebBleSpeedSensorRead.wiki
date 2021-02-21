@@ -205,14 +205,48 @@ function start() {
         console.log('Argh! ' + error)
     })
     
-    document.querySelector('#start').disabled = true
-    document.querySelector('#stop').disabled = false
+    document.querySelector('#Start').disabled = true
+    document.querySelector('#Stop').disabled = false
 }
 ```
 When pressing stop button we stop notification. 
 ```.js
+function stop() {
+    gattCharacteristic.stopNotifications()
+        .then(_ => {
+            console.log('Stop reading...')
+            document.querySelector('#Start').disabled = false
+            document.querySelector('#Stop').disabled = true
+        })
+        .catch(error => {
+            console.log('[ERROR] Stop: ' + error)
+        })
+}
+```
+When notification is revived, 'function handleCharacteristicValueChanged(event)` is called. 
+```.js
+function handleCharacteristicValueChanged(event) {
+    const value = event.target.value;
+    let a = [];
+    // Convert raw data bytes to hex values just for the sake of showing something.
+    for (let i = 0; i < value.byteLength; i++) {
+        a.push('0x' + ('00' + value.getUint8(i).toString(16)).slice(-2));
+    }
+    console.log('> ' + a.join(' '));
+}
+```
+Now running this in Chrome, pairing to sensor and pressing will give us continuous notifications from the sensor, example:
+```
+> 0x02 0xf0 0xb7 0x67 0x2b
+> 0x02 0xf1 0xb7 0x16 0x31
+> 0x02 0xf2 0xb7 0x6d 0x36
+> 0x02 0xf3 0xb7 0xac 0x3a
+> 0x02 0xf4 0xb7 0x51 0x3e
+> 0x02 0xf5 0xb7 0xf7 0x41
+> 0x02 0xf6 0xb7 0x9d 0x45
+> 0x02 0xf7 0xb7 0x11 0x49
 
-
+```
 
 
 The  _CSC Measurement_  data consists of a flag field followed by fields that give cumulative wheel/crank rotation and time-stamp for last wheel/crank event.
