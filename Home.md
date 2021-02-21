@@ -470,3 +470,4 @@ function parseCscValue(value) {
 }
 
 ```
+The above phase 1 example is available live on [https://healthgamez.github.io/WebBleSpeedSensorReadPhase1/index.html](https://healthgamez.github.io/WebBleSpeedSensorReadPhase1/index.html) 
