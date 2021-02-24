@@ -490,16 +490,16 @@ using UnityEngine.UI;
 
 public class JavascriptHook : MonoBehaviour
 {
-    private Text CumulativeRoundsValue;
-    private Text LastTimeStampValue;
-    private Text SpeedValue;
+    private Text cumulativeRoundsValue;
+    private Text lastTimeStampValue;
+    private Text speedValue;
 
     private void Start()
     {
-        CumulativeRoundsValue = GameObject.Find("CumulativeRoundsValue").GetComponent<UnityEngine.UI.Text>();
-        LastTimeStampValue= GameObject.Find("LastTimeStampValue").GetComponent<UnityEngine.UI.Text>();
-        LastTimeStampValue = GameObject.Find("LastTimeStampValue").GetComponent<UnityEngine.UI.Text>();
-        SpeedValue = GameObject.Find("SpeedValue").GetComponent<UnityEngine.UI.Text>();
+        cumulativeRoundsValue = GameObject.Find("CumulativeRoundsValue").GetComponent<UnityEngine.UI.Text>();
+        lastTimeStampValue= GameObject.Find("LastTimeStampValue").GetComponent<UnityEngine.UI.Text>();
+        lastTimeStampValue = GameObject.Find("LastTimeStampValue").GetComponent<UnityEngine.UI.Text>();
+        speedValue = GameObject.Find("SpeedValue").GetComponent<UnityEngine.UI.Text>();
     }
 
     private void Update()
@@ -507,6 +507,4 @@ public class JavascriptHook : MonoBehaviour
         
     }
 }
-
-
 ```
