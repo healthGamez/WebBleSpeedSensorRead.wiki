@@ -475,7 +475,7 @@ The above phase 1 example is available live on [https://healthgamez.github.io/We
 ## Unity App
 Phase 2 of this is to create a Unity app that will get the speed values from the Java-script. In real implementation, the will be a game, but here in this example we'll just receive and display the speed. 
 
-Fist of we'll create a new 2D Unity project. 
+Fist of we'll create a new 2D Unity project (located in /Web-BLE Example Unity App directory of repository) . 
 
 After that we add a canvas and it 6 text objects for labels and values and  a _JavascriptHook_ empty object and add to it script JavascriptHook.cs  :
 ![Screenshot 2021-02-24 165648](https://user-images.githubusercontent.com/2247737/109019064-51519980-76c1-11eb-819e-ff6d610aba3f.jpg)
@@ -508,3 +508,5 @@ public class JavascriptHook : MonoBehaviour
     }
 }
 ```
+Now we want to get values from the java-script we made above into the unity app. The method for doing this is doucmented in [unit manual WebGL: Interacting with browser scripting](https://docs.unity3d.com/Manual/webgl-interactingwithbrowserscripting.html) and demonstrated by [Code Mokey] (https://www.youtube.com/channel/UCFK6NCbuCIVzA6Yj1G_ZqCg) in [video How to Send Data to Unity WebGL from Javascript or PHP](https://youtu.be/3g0N__K7Wlo).
+
