@@ -508,5 +508,5 @@ public class JavascriptHook : MonoBehaviour
     }
 }
 ```
-Now we want to get values from the java-script we made above into the unity app. The method for doing this is doucmented in [unit manual WebGL: Interacting with browser scripting](https://docs.unity3d.com/Manual/webgl-interactingwithbrowserscripting.html) and demonstrated by [Code Mokey] (https://www.youtube.com/channel/UCFK6NCbuCIVzA6Yj1G_ZqCg) in [video How to Send Data to Unity WebGL from Javascript or PHP](https://youtu.be/3g0N__K7Wlo).
+Now we want to get values from the java-script we made above into the unity app. The method for doing this is documented in [unit manual WebGL: Interacting with browser scripting](https://docs.unity3d.com/Manual/webgl-interactingwithbrowserscripting.html) and demonstrated by [Code Mokey](https://www.youtube.com/channel/UCFK6NCbuCIVzA6Yj1G_ZqCg) in [video How to Send Data to Unity WebGL from Javascript or PHP](https://youtu.be/3g0N__K7Wlo).
 
