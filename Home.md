@@ -471,3 +471,11 @@ function parseCscValue(value) {
 
 ```
 The above phase 1 example is available live on [https://healthgamez.github.io/WebBleSpeedSensorReadPhase1/index.html](https://healthgamez.github.io/WebBleSpeedSensorReadPhase1/index.html) 
+
+## Unity App
+Phase 2 of this is to create a Unity app that will get the speed values from the Java-script. In real implementation, the will be a game, but here in this example we'll just receive and display the speed. 
+
+Fist of we'll create a new 2D Unity project. 
+
+After that we add 6 text objects for labels and values:
+![Screenshot 2021-02-24 160758](https://user-images.githubusercontent.com/2247737/109012397-a4741e00-76ba-11eb-9053-8b066e312df9.jpg)
