@@ -477,5 +477,36 @@ Phase 2 of this is to create a Unity app that will get the speed values from the
 
 Fist of we'll create a new 2D Unity project. 
 
-After that we add 6 text objects for labels and values:
-![Screenshot 2021-02-24 160758](https://user-images.githubusercontent.com/2247737/109012397-a4741e00-76ba-11eb-9053-8b066e312df9.jpg)
+After that we add a canvas and it 6 text objects for labels and values and  a _JavascriptHook_ empty object and add to it script JavascriptHook.cs  :
+![Screenshot 2021-02-24 165648](https://user-images.githubusercontent.com/2247737/109019064-51519980-76c1-11eb-819e-ff6d610aba3f.jpg)
+To access the value filed they are named. 
+
+In script we first of all declare text-object and link them the the text objects in canvas. 
+```.cs
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class JavascriptHook : MonoBehaviour
+{
+    private Text CumulativeRoundsValue;
+    private Text LastTimeStampValue;
+    private Text SpeedValue;
+
+    private void Start()
+    {
+        CumulativeRoundsValue = GameObject.Find("CumulativeRoundsValue").GetComponent<UnityEngine.UI.Text>();
+        LastTimeStampValue= GameObject.Find("LastTimeStampValue").GetComponent<UnityEngine.UI.Text>();
+        LastTimeStampValue = GameObject.Find("LastTimeStampValue").GetComponent<UnityEngine.UI.Text>();
+        SpeedValue = GameObject.Find("SpeedValue").GetComponent<UnityEngine.UI.Text>();
+    }
+
+    private void Update()
+    {
+        
+    }
+}
+
+
+```
