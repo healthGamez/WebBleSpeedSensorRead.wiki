@@ -490,16 +490,16 @@ using UnityEngine.UI;
 
 public class JavascriptHook : MonoBehaviour
 {
-    private Text cumulativeRoundsValue;
-    private Text lastTimeStampValue;
-    private Text speedValue;
+    private Text cumulativeRoundsValueText;
+    private Text lastTimeStampValueText;
+    private Text speedValueText;
 
     private void Start()
     {
-        cumulativeRoundsValue = GameObject.Find("CumulativeRoundsValue").GetComponent<UnityEngine.UI.Text>();
-        lastTimeStampValue= GameObject.Find("LastTimeStampValue").GetComponent<UnityEngine.UI.Text>();
-        lastTimeStampValue = GameObject.Find("LastTimeStampValue").GetComponent<UnityEngine.UI.Text>();
-        speedValue = GameObject.Find("SpeedValue").GetComponent<UnityEngine.UI.Text>();
+        cumulativeRoundsValueText = GameObject.Find("CumulativeRoundsValue").GetComponent<UnityEngine.UI.Text>();
+        lastTimeStampValueText= GameObject.Find("LastTimeStampValue").GetComponent<UnityEngine.UI.Text>();
+        lastTimeStampValueText = GameObject.Find("LastTimeStampValue").GetComponent<UnityEngine.UI.Text>();
+        speedValueText = GameObject.Find("SpeedValue").GetComponent<UnityEngine.UI.Text>();
     }
 
     private void Update()
@@ -520,11 +520,52 @@ unityInstance.SendMessage('MyGameObject', 'MyFunction', 'MyString');
 ``` 
 Using this method in JavaScript will call method _MyFunction_ in game-object  _MyGameObject_ and optionally pass a value or string to it. 
 
-In our case we want to pass the cumulative rounds and and last time-stamp, we can do this calling two methods and pass value or passing a Json formatted string, I'll use the later. 
+In our case we want to pass the cumulative rounds and and last time-stamp, we can do this calling multiple methods and pass multiple values or passing a Json formatted string, I'll use the later. 
 
 Thus we need to add in our JavasriptHook a method that will receive a Json sting and will extract from it the values. 
 
+First we add a class that parallels the data-object we created in the Java-script:
+```.js
+ public class SensorReadingJsonObject
+    {
+        public byte flagField;
+        public uint cumulativeWheelRevolutions;
+        public ushort wheelTimeStamp;
+        public ushort cumulativeCrankRevolutions;
+        public ushort crankTimeStamp;
+    }
+```
+Then we make a method that get the json, and updates the text-fileds:
+```.js
+    public void getSensorReading(string readingJson) {
+        SensorReadingJsonObject sensorReadingJsonObject = JsonUtility.FromJson<SensorReadingJsonObject>(readingJson);
+        switch (sensorReadingJsonObject.flagField)
+        {
+            case 1:
+                cumulativeRoundsValueText.text = sensorReadingJsonObject.cumulativeWheelRevolutions.ToString()+" rounds";
+                lastTimeStampValueText.text = sensorReadingJsonObject.wheelTimeStamp.ToString();
+                break;
+            case 2:
+                cumulativeRoundsValueText.text = sensorReadingJsonObject.cumulativeCrankRevolutions.ToString() + " rounds";
+                lastTimeStampValueText.text = sensorReadingJsonObject.crankTimeStamp.ToString();
+                break;
+            case 3:
+                cumulativeRoundsValueText.text = sensorReadingJsonObject.cumulativeWheelRevolutions.ToString() + " rounds / " 
+                    + sensorReadingJsonObject.cumulativeCrankRevolutions.ToString() + " rounds"; 
+                lastTimeStampValueText.text = sensorReadingJsonObject.wheelTimeStamp.ToString()
+                    +" / "+ sensorReadingJsonObject.crankTimeStamp.ToString();
+                break;
+            default:
+                Debug.LogError("Unexpected json parsing error");
+                break;
+            
+        }
+    }
+``` 
+(The complete class is found in the repository. )
 
+After this we go to File->Build-settings, select target to WebGL, hit build and run and (create and) select and build output directory. 
+When built completed we should see something like the bellow:
 
 
 
