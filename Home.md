@@ -564,10 +564,66 @@ Then we make a method that get the json, and updates the text-fileds:
 ``` 
 (The complete class is found in the repository. )
 
+In BleConnection.js we add to event handling function a call to out unit function by calling method 
+'unityInstance.SendMessage('JavascriptHook', 'getSensorReading', JSON.stringify(parsedCscValue));'
+
+```.js
+
+//Called when notification recived from sensor
+function handleCharacteristicValueChanged(event) {
+    const value = event.target.value;
+    let a = [];
+    // Convert raw data bytes to hex values just for the sake of showing something.
+    for (let i = 0; i < value.byteLength; i++) {
+        a.push('0x' + ('00' + value.getUint8(i).toString(16)).slice(-2));
+    }
+    console.log('> ' + a.join(' '));
+
+    const parsedCscValue = parseCscValue(value)
+    console.log(parsedCscValue)
+    unityInstance.SendMessage('JavascriptHook', 'getSensorReading', JSON.stringify(parsedCscValue));
+}
+
+```
+
 After this we go to File->Build-settings, select target to WebGL, hit build and run and (create and) select and build output directory. 
 When built completed we should see something like the bellow:
+![Screenshot 2021-02-25 143001](https://user-images.githubusercontent.com/2247737/109153770-02b20700-7776-11eb-939b-505558cda312.jpg)
 
+This is our WebGL app, embeded in the standard template index.html. In order to use what we created above, we need to combine this with what we did above. One way to do so is to copy the  BleConnection.js to out build output directory and the index.html file to combine it with out pervious index.html file, the resulting html file is: 
+```.html
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Unity WebGL Player | Web-BLE Example Unity App</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="stylesheet" href="TemplateData/style.css">
+    <script src="TemplateData/UnityProgress.js"></script>
+    <script src="Build/UnityLoader.js"></script>
+    <script>
+      var unityInstance = UnityLoader.instantiate("unityContainer", "Build/Build.json", {onProgress: UnityProgress});
+    </script>
+  </head>
+  <body>
+     <h1>Web BLE Speed-Sensor Read</h1>
+    <button id="Connect">Connect with BLE device</button>
+    <button id="Start" disabled>Start</button>
+    <button id="Stop" disabled>Stop</button>
+    <script src="BleConnection.js"></script>
+	
+	<div class="webgl-content">
+      <div id="unityContainer" style="width: 960px; height: 600px"></div>
+      
+    </div>
+  </body>
+</html>
 
+```
+Now when reloading page it should look like this:
+![Screenshot 2021-02-25 144308](https://user-images.githubusercontent.com/2247737/109155084-d303fe80-7777-11eb-834d-abbba487db7e.jpg)
+Here we have both the WebGL app, and the buttons to connect to BLE sensor, now hit connect, pair to sensor, click start and we should see our sensor reading-showing up in the app.
 
 * Usage is documented in [unit manual WebGL: Interacting with browser scripting](https://docs.unity3d.com/Manual/webgl-interactingwithbrowserscripting.html) and demonstrated by [Code Mokey](https://www.youtube.com/channel/UCFK6NCbuCIVzA6Yj1G_ZqCg) in [video How to Send Data to Unity WebGL from Javascript or PHP](https://youtu.be/3g0N__K7Wlo).
 
