@@ -508,5 +508,25 @@ public class JavascriptHook : MonoBehaviour
     }
 }
 ```
-Now we want to get values from the java-script we made above into the unity app. The method for doing this is documented in [unit manual WebGL: Interacting with browser scripting](https://docs.unity3d.com/Manual/webgl-interactingwithbrowserscripting.html) and demonstrated by [Code Mokey](https://www.youtube.com/channel/UCFK6NCbuCIVzA6Yj1G_ZqCg) in [video How to Send Data to Unity WebGL from Javascript or PHP](https://youtu.be/3g0N__K7Wlo).
+Now we want to get values from the java-script we made above into the unity app. 
+
+The method for doing this is 'unityInstance.SendMessage(objectName, methodName, value)'.* 
+Example:
+```.js
+unityInstance.SendMessage('MyGameObject', 'MyFunction');
+unityInstance.SendMessage('MyGameObject', 'MyFunction', 5);
+
+unityInstance.SendMessage('MyGameObject', 'MyFunction', 'MyString');
+``` 
+Using this method in JavaScript will call method _MyFunction_ in game-object  _MyGameObject_ and optionally pass a value or string to it. 
+
+In our case we want to pass the cumulative rounds and and last time-stamp, we can do this calling two methods and pass value or passing a Json formatted string, I'll use the later. 
+
+Thus we need to add in our JavasriptHook a method that will receive a Json sting and will extract from it the values. 
+
+
+
+
+
+* Usage is documented in [unit manual WebGL: Interacting with browser scripting](https://docs.unity3d.com/Manual/webgl-interactingwithbrowserscripting.html) and demonstrated by [Code Mokey](https://www.youtube.com/channel/UCFK6NCbuCIVzA6Yj1G_ZqCg) in [video How to Send Data to Unity WebGL from Javascript or PHP](https://youtu.be/3g0N__K7Wlo).
 
