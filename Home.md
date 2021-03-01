@@ -625,5 +625,124 @@ Now when reloading page it should look like this:
 ![Screenshot 2021-02-25 144308](https://user-images.githubusercontent.com/2247737/109155084-d303fe80-7777-11eb-834d-abbba487db7e.jpg)
 Here we have both the WebGL app, and the buttons to connect to BLE sensor, now hit connect, pair to sensor, click start and we should see our sensor reading-showing up in the app.
 
+After this we add speed calculation to the the C# code, the complete code is: 
+```.cs
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class JavascriptHook : MonoBehaviour
+{
+    private Text cumulativeRoundsValueText;
+    private Text lastTimeStampValueText;
+    private Text speedValueText;
+    
+    private uint previousCumulativeWheelRevolutions;
+    private ushort previousWheelTimeStamp;
+    private ushort previousCumulativeCrankRevolutions;
+    private ushort previousCrankTimeStamp;
+    private float lastupdate;
+
+    private float maxRoundTime = 3.0F;
+
+    private void Start()
+    {
+        cumulativeRoundsValueText = GameObject.Find("CumulativeRoundsValue").GetComponent<UnityEngine.UI.Text>();
+        lastTimeStampValueText= GameObject.Find("LastTimeStampValue").GetComponent<UnityEngine.UI.Text>();
+        lastTimeStampValueText = GameObject.Find("LastTimeStampValue").GetComponent<UnityEngine.UI.Text>();
+        speedValueText = GameObject.Find("SpeedValue").GetComponent<UnityEngine.UI.Text>();
+    }
+
+    private void Update()
+    {
+        
+    }
+
+    public void getSensorReading(string readingJson) {
+        SensorReadingJsonObject sensorReadingJsonObject = JsonUtility.FromJson<SensorReadingJsonObject>(readingJson);
+        switch (sensorReadingJsonObject.flagField)
+        {
+            case 1:
+                cumulativeRoundsValueText.text = sensorReadingJsonObject.cumulativeWheelRevolutions.ToString()+" rounds";
+                lastTimeStampValueText.text = sensorReadingJsonObject.wheelTimeStamp.ToString();
+                if (previousCumulativeWheelRevolutions!=0 && previousCumulativeWheelRevolutions!=sensorReadingJsonObject.cumulativeWheelRevolutions){
+                    double WheelRoundsSinceLast=sensorReadingJsonObject.cumulativeWheelRevolutions-previousCumulativeWheelRevolutions;
+                    double timeSinceLastRound = (sensorReadingJsonObject.wheelTimeStamp - previousWheelTimeStamp)/1024.0;
+                    double timeSinceLastRound2 = (Time.fixedTime - lastupdate);
+
+                    if (timeSinceLastRound>0.0 && timeSinceLastRound <= maxRoundTime){
+                        speedValueText.text=(WheelRoundsSinceLast/timeSinceLastRound*60.0).ToString("0.00")+"/"+(WheelRoundsSinceLast / timeSinceLastRound2 * 60.0).ToString("0.00") + " rpm";
+                        lastupdate=Time.fixedTime;
+                    }
+                }
+                else if ((Time.fixedTime-lastupdate)>maxRoundTime){
+                    speedValueText.text="0.0 rpm";
+                }
+  
+                if (previousCumulativeWheelRevolutions!=sensorReadingJsonObject.cumulativeWheelRevolutions){
+                    previousCumulativeWheelRevolutions=sensorReadingJsonObject.cumulativeWheelRevolutions;
+                    previousWheelTimeStamp=sensorReadingJsonObject.wheelTimeStamp;
+                }
+              
+                break;
+            case 2:
+                cumulativeRoundsValueText.text = sensorReadingJsonObject.cumulativeCrankRevolutions.ToString() + " rounds";
+                lastTimeStampValueText.text = sensorReadingJsonObject.crankTimeStamp.ToString();
+                
+                if (previousCumulativeCrankRevolutions != 0 && previousCumulativeCrankRevolutions!=sensorReadingJsonObject.cumulativeCrankRevolutions){
+                    double CrankRoundsSinceLast=sensorReadingJsonObject.cumulativeCrankRevolutions-previousCumulativeCrankRevolutions;
+                    double timeSinceLastRound = (sensorReadingJsonObject.crankTimeStamp - previousCrankTimeStamp) / 1024.0;
+                    double timeSinceLastRound2 = (Time.fixedTime - lastupdate);
+
+
+                    if (timeSinceLastRound>0.0 && timeSinceLastRound2 <= maxRoundTime)
+                    {
+                        speedValueText.text=(CrankRoundsSinceLast/timeSinceLastRound*60.0).ToString("0.00")+"/"+ (CrankRoundsSinceLast / timeSinceLastRound2 * 60.0).ToString("0.00") + " rpm";
+                        
+                    }
+                    lastupdate = Time.fixedTime;
+                }
+                else if ((Time.fixedTime-lastupdate)> maxRoundTime)
+                {
+                    speedValueText.text="0.0 rpm";
+                }
+
+                if (previousCumulativeCrankRevolutions!=sensorReadingJsonObject.cumulativeCrankRevolutions){
+                    previousCumulativeCrankRevolutions=sensorReadingJsonObject.cumulativeCrankRevolutions;
+                    previousCrankTimeStamp=sensorReadingJsonObject.crankTimeStamp;
+                }
+                break;
+            case 3:
+                cumulativeRoundsValueText.text = sensorReadingJsonObject.cumulativeWheelRevolutions.ToString() + " rounds / " 
+                    + sensorReadingJsonObject.cumulativeCrankRevolutions.ToString() + " rounds"; 
+                lastTimeStampValueText.text = sensorReadingJsonObject.wheelTimeStamp.ToString()
+                    +" / "+ sensorReadingJsonObject.crankTimeStamp.ToString();
+                
+                //TODO implement for dual sensor
+                
+                break;
+            default:
+                Debug.LogError("Unexpected json parsing error");
+                break;
+            
+        }
+    }
+
+    public class SensorReadingJsonObject
+    {
+        public byte flagField;
+        public uint cumulativeWheelRevolutions;
+        public ushort wheelTimeStamp;
+        public ushort cumulativeCrankRevolutions;
+        public ushort crankTimeStamp;
+    }
+}
+```
+Note that there a two calculated speeds, the first use the time-stamp from sensor (as per design), the second internal time-stamp in Unity. I did this because I found out while trying that the sensor is using some kind of "smoothing" algorithm when time-stamping, so it is not giving the actual time-stamps of the rounds but a "smoothened" time-stamp, this causes the reading to have slowed response when changing rotation speed, something that is not always desired, and even if I desire it, I prefer to be able to control the smoothing. 
+
+Before building, note that building will replace the edited index.html file with standard file, so either save it and restore it after build, or make a  
+[custom WebGL template ](https://docs.unity3d.com/Manual/webgl-templates.html) with the edited index.html file and .js file.
+
 * Usage is documented in [unit manual WebGL: Interacting with browser scripting](https://docs.unity3d.com/Manual/webgl-interactingwithbrowserscripting.html) and demonstrated by [Code Mokey](https://www.youtube.com/channel/UCFK6NCbuCIVzA6Yj1G_ZqCg) in [video How to Send Data to Unity WebGL from Javascript or PHP](https://youtu.be/3g0N__K7Wlo).
 
