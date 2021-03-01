@@ -741,8 +741,12 @@ public class JavascriptHook : MonoBehaviour
 ```
 Note that there a two calculated speeds, the first use the time-stamp from sensor (as per design), the second internal time-stamp in Unity. I did this because I found out while trying that the sensor is using some kind of "smoothing" algorithm when time-stamping, so it is not giving the actual time-stamps of the rounds but a "smoothened" time-stamp, this causes the reading to have slowed response when changing rotation speed, something that is not always desired, and even if I desire it, I prefer to be able to control the smoothing. 
 
-Before building, note that building will replace the edited index.html file with standard file, so either save it and restore it after build, or make a  
-[custom WebGL template ](https://docs.unity3d.com/Manual/webgl-templates.html) with the edited index.html file and .js file.
+Before building, note that building will replace the edited index.html file with standard file, so either save it and restore it after build, or make a [custom WebGL template ](https://docs.unity3d.com/Manual/webgl-templates.html) with the edited index.html file and .js file.
+
+##Calling JavaScript from Unity - 100 % Unity UI. 
+In above example we call Unity methods from web-page JavaScript, and our UI for pairing with the sensor is in the web-page. 
+Unity also has a method to call webpage JavaScript methods from unit, allowing to have the UI inside the Unity app. 
+
 
 * Usage is documented in [unit manual WebGL: Interacting with browser scripting](https://docs.unity3d.com/Manual/webgl-interactingwithbrowserscripting.html) and demonstrated by [Code Mokey](https://www.youtube.com/channel/UCFK6NCbuCIVzA6Yj1G_ZqCg) in [video How to Send Data to Unity WebGL from Javascript or PHP](https://youtu.be/3g0N__K7Wlo).
 
