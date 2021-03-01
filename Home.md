@@ -747,6 +747,8 @@ Before building, note that building will replace the edited index.html file with
 In above example we call Unity methods from web-page JavaScript, and our UI for pairing with the sensor is in the web-page. 
 Unity also has a method to call webpage JavaScript methods from unit, allowing to have the UI inside the Unity app. 
 
+First of all we add 3 buttons to our unity-app, parallel to the buttons in the web-page (Connect, Start, Stop).
 
+ 
 * Usage is documented in [unit manual WebGL: Interacting with browser scripting](https://docs.unity3d.com/Manual/webgl-interactingwithbrowserscripting.html) and demonstrated by [Code Mokey](https://www.youtube.com/channel/UCFK6NCbuCIVzA6Yj1G_ZqCg) in [video How to Send Data to Unity WebGL from Javascript or PHP](https://youtu.be/3g0N__K7Wlo).
 
